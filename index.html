@@ -4,1066 +4,595 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Feliz Ano Novo, meu amor</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Cormorant Garamond & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@200;300;400;500&display=swap"
-    rel="stylesheet"
-  />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ameixa: '#140F13',
-            vinho: '#421C2A',
-            dourado: '#C8A66A',
-            champagne: '#E8DCC8',
-            branco: '#F8F3EC',
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    /* =====================================================================
-       BASE: EXPERIÊNCIA 100% EM ETAPAS DE TELA CHEIA (ZERO ROLAGEM)
-       Paleta: #140F13 | #421C2A | #C8A66A | #E8DCC8 | #F8F3EC
-       ===================================================================== */
     :root {
-      --ameixa: #140F13;
-      --vinho: #421C2A;
-      --dourado: #C8A66A;
+      --bg-plum: #140F13;
+      --wine-dark: #421C2A;
+      --gold: #C8A66A;
       --champagne: #E8DCC8;
-      --branco: #F8F3EC;
+      --warm-white: #F8F3EC;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background-color: var(--ameixa);
-      color: var(--branco);
-      font-family: 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      touch-action: manipulation;
+      background: radial-gradient(circle at 50% 35%, var(--wine-dark) 0%, var(--bg-plum) 72%);
+      color: var(--warm-white);
+      font-family: "Georgia", "Times New Roman", serif;
       user-select: none;
     }
 
-    /* Textura sutil de película cinematográfica */
-    .film-grain {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      pointer-events: none;
-      opacity: 0.036;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* Vinheta atmosférica nas bordas */
-    .vignette-edge {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      pointer-events: none;
-      background: radial-gradient(circle at center, transparent 48%, rgba(10, 6, 9, 0.72) 100%);
-    }
-
-    /* Sistema de Etapas (Stages) - sem rolagem */
-    .stage {
+    #infinity-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.32;
+      z-index: 0;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
       height: 100dvh;
-      overflow: hidden;
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 3.5rem 1.25rem 4.75rem;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      cursor: pointer;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-      z-index: 10;
+      padding: 28px 24px;
+      text-align: center;
     }
 
     .stage.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
+      display: flex;
+      animation: fadeIn 0.55s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--warm-white);
+      max-width: 24ch;
+    }
+
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+    h2 { font-size: clamp(1.55rem, 4.8vw, 2.4rem); }
+
+    p {
+      margin-top: 18px;
+      font-size: clamp(1.02rem, 3.2vw, 1.28rem);
+      line-height: 1.65;
+      color: var(--champagne);
+      max-width: 38ch;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(232, 220, 200, 0.72);
+      pointer-events: none;
+    }
+
+    .dots {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(200, 166, 106, 0.28);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--gold);
+    }
+
+    .audio-btn {
+      position: fixed;
+      top: 14px;
+      right: 16px;
       z-index: 20;
+      background: rgba(20, 15, 19, 0.72);
+      border: 1px solid rgba(200, 166, 106, 0.55);
+      color: var(--champagne);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
-    /* Revelação suave em camadas */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    .frame-wrap {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
-    .stage.active .reveal {
-      opacity: 1;
-      transform: translateY(0);
+    .photo-frame {
+      width: min(74vw, 310px);
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      background: rgba(66, 28, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
     }
 
-    .d-1 { transition-delay: 0.12s; }
-    .d-2 { transition-delay: 0.32s; }
-    .d-3 { transition-delay: 0.56s; }
-    .d-4 { transition-delay: 0.86s; }
-    .d-5 { transition-delay: 1.25s; }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-    /* =====================================================================
-       VINHETA CINEMATOGRÁFICA: ÍRIS DOURADA + CORTINA DUPLA + FLASH
-       ===================================================================== */
-    #vignette-transition {
+    .photo-placeholder {
+      padding: 18px;
+      font-size: 0.92rem;
+      color: var(--champagne);
+      line-height: 1.5;
+    }
+
+    .photo-actions {
+      display: flex;
+      gap: 10px;
+      z-index: 6;
+    }
+
+    .mini-btn {
+      background: rgba(200, 166, 106, 0.14);
+      border: 1px solid rgba(200, 166, 106, 0.55);
+      color: var(--warm-white);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Vinheta cinematográfica: cortina dupla + íris + flash */
+    .vignette {
       position: fixed;
       inset: 0;
-      z-index: 90;
+      z-index: 15;
       pointer-events: none;
-      overflow: hidden;
-    }
-
-    #iris-mask {
-      position: absolute;
-      inset: -14vmax;
-      background: radial-gradient(
-        circle at center,
-        transparent 0%,
-        transparent 15%,
-        rgba(200, 166, 106, 0.48) 17.5%,
-        rgba(66, 28, 42, 0.96) 23%,
-        #140F13 40%
-      );
-      transform: scale(3.4);
       opacity: 0;
-      transition: transform 0.62s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.26s ease;
-      will-change: transform, opacity;
+      transition: opacity 0.25s ease;
     }
 
-    #vignette-transition.closing #iris-mask {
-      opacity: 1;
-      transform: scale(0.5);
-    }
+    .vignette.active { opacity: 1; }
 
-    #vignette-transition.opening #iris-mask {
-      opacity: 1;
-      transform: scale(3.5);
-      transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease 0.16s;
-    }
-
-    .curtain-panel {
+    .curtain {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50.6%;
-      background: linear-gradient(145deg, #140F13 0%, #421C2A 58%, #140F13 100%);
-      transition: transform 0.58s cubic-bezier(0.77, 0, 0.175, 1);
-      will-change: transform;
-      opacity: 0.86;
-    }
-
-    #curtain-left {
       left: 0;
-      transform: translateX(-101%);
-      border-right: 1px solid rgba(200, 166, 106, 0.65);
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg, var(--bg-plum), var(--wine-dark));
+      transform: scaleY(0);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #curtain-right {
-      right: 0;
-      transform: translateX(101%);
-      border-left: 1px solid rgba(200, 166, 106, 0.65);
+    .curtain.top { top: 0; transform-origin: top; }
+    .curtain.bottom { bottom: 0; transform-origin: bottom; }
+
+    .vignette.active .curtain.top,
+    .vignette.active .curtain.bottom {
+      transform: scaleY(1);
     }
 
-    #film-flash {
+    .iris {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 140vmax;
+      height: 140vmax;
+      transform: translate(-50%, -50%) scale(0);
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 60px rgba(200, 166, 106, 0.45);
+      transition: transform 0.42s ease;
+    }
+
+    .vignette.active .iris {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .flash {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(248, 243, 236, 0.28), rgba(200, 166, 106, 0.16) 52%, transparent 80%);
+      background: var(--warm-white);
       opacity: 0;
       transition: opacity 0.3s ease;
     }
 
-    #vignette-transition.closing #curtain-left,
-    #vignette-transition.closing #curtain-right {
-      transform: translateX(0);
-    }
-
-    #vignette-transition.opening #curtain-left {
-      transform: translateX(-101%);
-      transition-delay: 0.05s;
-    }
-
-    #vignette-transition.opening #curtain-right {
-      transform: translateX(101%);
-      transition-delay: 0.05s;
-    }
-
-    #vignette-transition.flash #film-flash {
-      opacity: 1;
-    }
-
-    /* Superfície Bege Champagne com textura fina de papel */
-    .paper-champagne {
-      background-color: #E8DCC8;
-      background-image:
-        radial-gradient(ellipse at top left, rgba(200, 166, 106, 0.28), transparent 62%),
-        radial-gradient(ellipse at bottom right, rgba(66, 28, 42, 0.14), transparent 62%),
-        repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 26px,
-          rgba(20, 15, 19, 0.028) 27px
-        );
-      box-shadow:
-        0 26px 75px rgba(0, 0, 0, 0.6),
-        inset 0 0 36px rgba(200, 166, 106, 0.22);
-    }
-
-    /* Cards editoriais sutis */
-    .moment-card {
-      background: linear-gradient(155deg, rgba(66, 28, 42, 0.44), rgba(20, 15, 19, 0.8));
-      border: 1px solid rgba(200, 166, 106, 0.28);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(200, 166, 106, 0.12);
-      backdrop-filter: blur(8px);
-    }
-
-    /* Moldura vertical dourada para a foto */
-    .photo-frame {
-      padding: 6px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(200, 166, 106, 0.82), rgba(66, 28, 42, 0.72), rgba(200, 166, 106, 0.5));
-      box-shadow:
-        0 24px 65px rgba(0, 0, 0, 0.78),
-        0 0 55px rgba(200, 166, 106, 0.22),
-        0 0 95px rgba(66, 28, 42, 0.55);
-      cursor: pointer;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .photo-frame:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 28px 72px rgba(0, 0, 0, 0.82),
-        0 0 70px rgba(200, 166, 106, 0.32),
-        0 0 110px rgba(66, 28, 42, 0.62);
-    }
-
-    /* Brilho dourado suave no título inicial */
-    .gold-glow-text {
-      text-shadow: 0 0 28px rgba(200, 166, 106, 0.35), 0 0 60px rgba(66, 28, 42, 0.6);
-    }
-
-    @keyframes gentlePulse {
-      0%, 100% { opacity: 0.35; transform: scale(1); }
-      50% { opacity: 0.95; transform: scale(1.22); }
-    }
-    .pulse-dot {
-      animation: gentlePulse 2.4s ease-in-out infinite;
-    }
-
-    @keyframes ambientBreath {
-      0%, 100% { opacity: 0.36; transform: scale(1); }
-      50% { opacity: 0.64; transform: scale(1.06); }
-    }
-    .ambient-glow {
-      animation: ambientBreath 6.8s ease-in-out infinite;
-    }
-
-    /* Tipografia fluida responsiva */
-    .title-hero {
-      font-size: clamp(2.35rem, 6.8vw, 4.4rem);
-      line-height: 1.08;
-    }
-    .title-stage {
-      font-size: clamp(1.65rem, 4.2vw, 2.85rem);
-      line-height: 1.18;
-    }
-    .body-stage {
-      font-size: clamp(0.88rem, 2vw, 1.08rem);
-      line-height: 1.62;
+    .vignette.flash-on .flash {
+      opacity: 0.22;
     }
   </style>
 </head>
-<body class="bg-ameixa text-branco">
+<body>
+  <canvas id="infinity-canvas"></canvas>
 
-  <!-- Texturas cinematográficas -->
-  <div class="film-grain"></div>
-  <div class="vignette-edge"></div>
+  <div class="dots" id="dots"></div>
+  <button class="audio-btn" id="audio-btn" type="button">Som: ligado</button>
 
-  <!-- Canvas de partículas douradas e luz ambiente -->
-  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-  <!-- Vinheta Cinematográfica (Íris Dourada + Cortina Dupla + Flash) -->
-  <div id="vignette-transition" aria-hidden="true">
-    <div id="iris-mask"></div>
-    <div id="curtain-left" class="curtain-panel"></div>
-    <div id="curtain-right" class="curtain-panel"></div>
-    <div id="film-flash"></div>
+  <div class="vignette" id="vignette">
+    <div class="curtain top"></div>
+    <div class="curtain bottom"></div>
+    <div class="iris"></div>
+    <div class="flash"></div>
   </div>
 
-  <!-- Botão discreto de música instrumental suave (Web Audio API) -->
-  <button
-    id="audio-btn"
-    type="button"
-    aria-label="Ativar ou pausar música instrumental suave"
-    class="fixed top-4 right-4 z-[60] w-10 h-10 rounded-full flex items-center justify-center bg-ameixa/75 backdrop-blur-md border border-dourado/40 text-dourado hover:border-dourado hover:bg-vinho/60 transition-all duration-300 shadow-lg"
-  >
-    <svg id="icon-off" class="w-4 h-4 opacity-85" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z" />
-    </svg>
-    <svg id="icon-on" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
-    </svg>
-  </button>
-
-  <!-- Indicador minimalista de etapa (sem datas ou anos) -->
-  <div id="stage-counter" class="fixed top-5 left-5 z-[60] text-[10px] tracking-[0.32em] text-dourado/75 font-sans pointer-events-none">
-    01 / 08
-  </div>
-
-  <!-- =====================================================================
-       ETAPA 1 — ABERTURA
-       ===================================================================== -->
-  <section class="stage active" data-stage="0" aria-label="Abertura">
-    <div class="absolute w-72 h-72 sm:w-[460px] sm:h-[460px] rounded-full bg-vinho/45 blur-[130px] ambient-glow pointer-events-none"></div>
-    <div class="absolute w-44 h-44 sm:w-64 sm:h-64 rounded-full bg-dourado/18 blur-[95px] pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-3xl mx-auto text-center px-3">
-      <h1 class="reveal d-1 title-hero font-serif italic font-light text-dourado gold-glow-text tracking-wide mb-6">
-        Feliz Ano Novo, meu amor
-      </h1>
-
-      <div class="reveal d-2 w-20 h-[1px] bg-gradient-to-r from-transparent via-dourado to-transparent mx-auto mb-6"></div>
-
-      <p class="reveal d-3 font-sans font-light body-stage text-branco/90 max-w-xl mx-auto leading-relaxed">
-        Um novo ano cheio de paz, luz e momentos bons juntos.
-      </p>
-
-      <!-- Ponto dourado pulsante discreto -->
-      <div class="reveal d-4 mt-12 flex flex-col items-center gap-3 pointer-events-none">
-        <span class="w-2 h-2 rounded-full bg-dourado pulse-dot shadow-[0_0_12px_rgba(200,166,106,0.9)]"></span>
-      </div>
-    </div>
+  <!-- 1 -->
+  <section class="stage active" data-step="0">
+    <div class="kicker">Uma história sem fim</div>
+    <h1>Feliz Ano Novo, meu amor</h1>
+    <p>Se eu pudesse escolher de novo, em qualquer cenário e em qualquer silêncio, eu escolheria você, meu bem.</p>
   </section>
 
-  <!-- =====================================================================
-       ETAPA 2 — PRÓLOGO (PALAVRA POR PALAVRA COM ESPAÇAMENTO REAL)
-       ===================================================================== -->
-  <section class="stage" data-stage="1" aria-label="Prólogo">
-    <div class="absolute w-80 h-80 sm:w-[500px] sm:h-[500px] rounded-full bg-vinho/32 blur-[130px] pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-3xl mx-auto text-center px-4">
-      <p
-        id="prologue-words"
-        class="font-serif italic font-light text-2xl sm:text-4xl md:text-[2.65rem] leading-[1.45] text-branco/95"
-      ></p>
-
-      <div class="reveal d-4 w-16 h-[1px] bg-gradient-to-r from-transparent via-dourado/80 to-transparent mx-auto mt-9"></div>
-    </div>
+  <!-- 2 -->
+  <section class="stage" data-step="1">
+    <div class="kicker">Ato I</div>
+    <h2>O que fica</h2>
+    <p>Não é sobre pressa nem sobre barulho. É sobre o jeito que o tempo desacelera quando você está perto, amor.</p>
   </section>
 
-  <!-- =====================================================================
-       ETAPA 3 — CAPÍTULO I: UM NOVO COMEÇO
-       ===================================================================== -->
-  <section class="stage" data-stage="2" aria-label="Capítulo I — Um novo começo">
-    <div class="absolute w-80 h-80 sm:w-[480px] sm:h-[480px] rounded-full bg-vinho/35 blur-[130px] pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-xl w-full mx-auto text-center px-2">
-      <p class="reveal d-1 text-[10px] uppercase tracking-[0.4em] text-dourado mb-2">
-        Capítulo I
-      </p>
-      <h2 class="reveal d-2 title-stage font-serif italic font-light text-dourado mb-5">
-        Um novo começo
-      </h2>
-
-      <article class="reveal d-3 paper-champagne rounded-2xl border border-dourado/70 p-6 sm:p-8 text-left text-ameixa relative">
-        <div class="absolute inset-2.5 border border-vinho/20 rounded-xl pointer-events-none"></div>
-        <div class="relative z-10 space-y-3.5 font-sans font-light text-[0.9rem] sm:text-[1rem] leading-[1.68] text-ameixa/90">
-          <p class="font-serif italic text-2xl sm:text-3xl text-vinho font-medium">
-            Meu bem,
-          </p>
-          <p>
-            Eu te desejo um ano novo leve, cheio de tranquilidade, saúde e motivos sinceros para sorrir todos os dias.
-          </p>
-          <p>
-            Que os caminhos fiquem bonitos para nós dois e que a gente tenha muitos planos realizados juntos ao longo dessa nova fase.
-          </p>
-          <p class="font-serif italic text-lg sm:text-xl text-vinho pt-1">
-            Que seja um ciclo doce de viver ao seu lado, amor.
-          </p>
-        </div>
-      </article>
-    </div>
+  <!-- 3 -->
+  <section class="stage" data-step="2">
+    <div class="kicker">Ato II</div>
+    <h2>A sua presença</h2>
+    <p>Tem dias que pedem poucas palavras e um olhar inteiro. O seu olhar sempre foi o meu lugar favorito.</p>
   </section>
 
-  <!-- =====================================================================
-       ETAPA 4 — CAPÍTULO II: TEMPO & DISTÂNCIA (INFINITO DOURADO EM CANVAS)
-       ===================================================================== -->
-  <section class="stage" data-stage="3" aria-label="Capítulo II — Tempo e Distância">
-    <canvas id="infinity-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-    <div class="relative z-10 max-w-2xl mx-auto text-center px-4">
-      <p class="reveal d-1 text-[10px] uppercase tracking-[0.4em] text-dourado mb-3">
-        Capítulo II · Tempo &amp; Distância
-      </p>
-
-      <h2 class="reveal d-2 font-serif font-light text-2xl sm:text-4xl text-dourado leading-snug mb-6">
-        O tempo e a distância não conseguem diminuir o que sentimos nem atrapalhar o que estamos construindo.
-      </h2>
-
-      <!-- Espaço reservado para o laço infinito dourado brilhar no centro -->
-      <div class="h-24 sm:h-32 pointer-events-none"></div>
-
-      <p class="reveal d-3 font-sans font-light body-stage text-branco/90 max-w-xl mx-auto leading-relaxed">
-        O que a gente sente não se mede em quilômetros e não se perde no relógio, amor.
-      </p>
-    </div>
+  <!-- 4 -->
+  <section class="stage" data-step="3">
+    <div class="kicker">Ato III</div>
+    <h2>Mesmo à distância</h2>
+    <p>A saudade pesa, eu sei, meu bem. Mas ela também prova o tamanho do que existe entre nós.</p>
   </section>
 
-  <!-- =====================================================================
-       ETAPA 5 — CAPÍTULO III: O QUE AINDA VAMOS VIVER
-       ===================================================================== -->
-  <section class="stage" data-stage="4" aria-label="Capítulo III — O que ainda vamos viver">
-    <div class="absolute w-96 h-96 rounded-full bg-vinho/30 blur-[130px] pointer-events-none"></div>
+  <!-- 5 -->
+  <section class="stage" data-step="4">
+    <div class="kicker">Ato IV</div>
+    <h2>O que vem pela frente</h2>
+    <p>Quero cafés sem hora, conversas que atravessam a noite e mãos dadas sem precisar explicar nada.</p>
+  </section>
 
-    <div class="relative z-10 max-w-3xl w-full mx-auto text-center px-2">
-      <p class="reveal d-1 text-[10px] uppercase tracking-[0.4em] text-dourado mb-1.5">
-        Capítulo III
-      </p>
-      <h2 class="reveal d-2 title-stage font-serif font-light text-dourado mb-5 sm:mb-6">
-        O que ainda vamos viver
-      </h2>
+  <!-- 6 -->
+  <section class="stage" data-step="5">
+    <div class="kicker">Ato V</div>
+    <h2>Seu riso</h2>
+    <p>Se o novo ciclo trouxer só metade da luz que o seu sorriso acende em mim, já vai ser inesquecível, amor.</p>
+  </section>
 
-      <div class="reveal d-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 text-left">
-        <div class="moment-card rounded-xl p-3.5 sm:p-4">
-          <span class="text-dourado text-[10px] font-sans tracking-[0.2em] block mb-1.5">01</span>
-          <h3 class="font-serif italic text-base sm:text-lg text-champagne leading-snug">
-            Risadas bobas
-          </h3>
-        </div>
+  <!-- 7 -->
+  <section class="stage" data-step="6">
+    <div class="kicker">Ato VI</div>
+    <h2>Sem fim</h2>
+    <p>Não existe ponto final para o que eu sinto por você. Só novas páginas, novas cenas e o mesmo abrigo.</p>
+  </section>
 
-        <div class="moment-card rounded-xl p-3.5 sm:p-4">
-          <span class="text-dourado text-[10px] font-sans tracking-[0.2em] block mb-1.5">02</span>
-          <h3 class="font-serif italic text-base sm:text-lg text-champagne leading-snug">
-            Conversas que perdem a hora
-          </h3>
-        </div>
+  <!-- 8: Grande Final -->
+  <section class="stage" data-step="7">
+    <div class="kicker">Grande Final</div>
+    <h2>Eu escolheria você</h2>
+    <p>Obrigado por ser o meu melhor recomeço, meu bem.</p>
 
-        <div class="moment-card rounded-xl p-3.5 sm:p-4">
-          <span class="text-dourado text-[10px] font-sans tracking-[0.2em] block mb-1.5">03</span>
-          <h3 class="font-serif italic text-base sm:text-lg text-champagne leading-snug">
-            Fotos guardadas
-          </h3>
-        </div>
-
-        <div class="moment-card rounded-xl p-3.5 sm:p-4">
-          <span class="text-dourado text-[10px] font-sans tracking-[0.2em] block mb-1.5">04</span>
-          <h3 class="font-serif italic text-base sm:text-lg text-champagne leading-snug">
-            Abraços demorados
-          </h3>
-        </div>
-
-        <div class="moment-card rounded-xl p-3.5 sm:p-4">
-          <span class="text-dourado text-[10px] font-sans tracking-[0.2em] block mb-1.5">05</span>
-          <h3 class="font-serif italic text-base sm:text-lg text-champagne leading-snug">
-            Lugares novos
-          </h3>
-        </div>
-
-        <div class="moment-card rounded-xl p-3.5 sm:p-4">
-          <span class="text-dourado text-[10px] font-sans tracking-[0.2em] block mb-1.5">06</span>
-          <h3 class="font-serif italic text-base sm:text-lg text-champagne leading-snug">
-            Lembranças só nossas
-          </h3>
+    <div class="frame-wrap">
+      <div class="photo-frame" id="photo-frame" title="Toque para escolher uma foto">
+        <img id="final-photo" alt="Nós dois" style="display:none;" />
+        <div class="photo-placeholder" id="photo-placeholder">
+          Coloque <strong>foto.jpg</strong> na pasta ou toque aqui para escolher uma foto.
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       ETAPA 6 — CAPÍTULO IV: CARTA
-       ===================================================================== -->
-  <section class="stage" data-stage="5" aria-label="Capítulo IV — Carta">
-    <div class="absolute w-80 h-80 rounded-full bg-dourado/14 blur-[130px] pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-xl w-full mx-auto text-center px-2">
-      <p class="reveal d-1 text-[10px] uppercase tracking-[0.4em] text-dourado mb-2">
-        Capítulo IV
-      </p>
-      <h2 class="reveal d-2 title-stage font-serif font-light text-dourado mb-4">
-        Carta
-      </h2>
-
-      <article class="reveal d-3 paper-champagne rounded-2xl border border-dourado/75 p-5 sm:p-8 text-left relative">
-        <div class="absolute inset-2.5 border border-vinho/20 rounded-xl pointer-events-none"></div>
-        <div class="relative z-10 space-y-2.5 sm:space-y-3 font-serif text-[0.98rem] sm:text-[1.12rem] leading-[1.58] text-vinho">
-          <p class="italic text-xl sm:text-2xl font-medium">
-            Amor,
-          </p>
-          <p class="text-ameixa/90">
-            Neste novo começo, eu queria dizer de forma sincera o quanto é bom continuar escolhendo estar presente e fazer parte da sua vida.
-          </p>
-          <p class="text-ameixa/90">
-            Mesmo quando a rotina aperta ou a saudade aparece, eu quero seguir cuidando da gente com calma, verdade e carinho, construindo cada passo um ao lado do outro.
-          </p>
-          <p class="text-ameixa/90">
-            O melhor de tudo é saber que ainda temos tantos momentos simples e inesquecíveis pela frente.
-          </p>
-          <div class="pt-3 mt-3 border-t border-vinho/20 flex items-center justify-between text-sm sm:text-base italic text-vinho">
-            <span>Com todo o meu carinho, meu bem.</span>
-            <span class="text-dourado not-italic">✦</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       ETAPA 7 — CAPÍTULO V: NOSSO FUTURO
-       ===================================================================== -->
-  <section class="stage" data-stage="6" aria-label="Capítulo V — Nosso futuro">
-    <div class="absolute w-80 h-80 sm:w-[480px] sm:h-[480px] rounded-full bg-vinho/38 blur-[130px] ambient-glow pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-3xl mx-auto text-center px-4 space-y-6">
-      <p class="reveal d-1 text-[10px] uppercase tracking-[0.42em] text-dourado">
-        Capítulo V · Nosso futuro
-      </p>
-
-      <p class="reveal d-2 font-serif font-light text-2xl sm:text-4xl text-branco/95 leading-snug">
-        Ainda há tanto para viver lado a lado, tantos dias leves para dividir e tantos caminhos para descobrir juntos...
-      </p>
-
-      <div class="reveal d-3 w-16 h-[1px] bg-gradient-to-r from-transparent via-dourado to-transparent mx-auto"></div>
-
-      <p class="reveal d-4 font-serif italic text-3xl sm:text-5xl text-dourado gold-glow-text leading-tight">
-        E se depender de mim, seguimos juntos a vida inteira, meu bem.
-      </p>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       ETAPA 8 — GRANDE FINAL + MOLDURA DOURADA COM SELETOR DE FOTO
-       ===================================================================== -->
-  <section class="stage" data-stage="7" aria-label="Grande Final">
-    <div class="absolute w-72 h-96 sm:w-[460px] sm:h-[560px] rounded-full bg-vinho/42 blur-[130px] pointer-events-none"></div>
-    <div class="absolute w-52 h-52 rounded-full bg-dourado/18 blur-[100px] pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-xl w-full mx-auto text-center px-3 flex flex-col items-center">
-      <!-- Input oculto para escolher foto do aparelho -->
-      <input id="photo-input" type="file" accept="image/*" class="hidden" />
-
-      <!-- Moldura Dourada Vertical -->
-      <div id="photo-frame" class="reveal d-1 photo-frame w-[52vw] max-w-[225px] sm:max-w-[250px] mb-2" title="Clique para escolher uma foto">
-        <div class="relative rounded-[11px] overflow-hidden bg-ameixa aspect-[3/4]">
-          <img
-            id="couple-photo"
-            src="foto.jpg"
-            alt="Nós dois"
-            class="w-full h-full object-cover object-top"
-            onerror="this.src='https://placehold.co/600x800/421C2A/E8DCC8?text=N%C3%B3s+Dois';"
-          />
-          <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ameixa/65 to-transparent pointer-events-none"></div>
-        </div>
+      <div class="photo-actions">
+        <button class="mini-btn" id="pick-photo-btn" type="button">Escolher foto</button>
+        <button class="mini-btn" id="clear-photo-btn" type="button">Limpar</button>
       </div>
-
-      <!-- Ícone discreto abaixo da moldura para adicionar/trocar a foto -->
-      <button
-        id="photo-edit-btn"
-        type="button"
-        aria-label="Adicionar ou trocar foto"
-        class="reveal d-1 mb-4 w-8 h-8 rounded-full inline-flex items-center justify-center bg-vinho/70 border border-dourado/45 text-dourado hover:border-dourado hover:bg-vinho transition-all duration-300"
-      >
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
-        </svg>
-      </button>
-
-      <h2 class="reveal d-2 font-serif italic text-xl sm:text-3xl text-dourado leading-snug mb-2">
-        Feliz Ano Novo, meu amor.
-      </h2>
-
-      <p class="reveal d-3 font-sans font-light text-xs sm:text-sm text-branco/88 max-w-md leading-relaxed mb-4">
-        O tempo não pode estragar a nossa relação. Que seja mais um começo lindo ao seu lado, meu bem.
-      </p>
-
-      <button
-        id="btn-restart"
-        type="button"
-        aria-label="Rever desde o início"
-        class="reveal d-4 w-10 h-10 rounded-full inline-flex items-center justify-center bg-vinho/80 border border-dourado/55 text-dourado hover:border-dourado hover:bg-vinho transition-all duration-300 shadow-lg"
-      >
-        <span class="text-base leading-none">↻</span>
-      </button>
+      <input type="file" id="photo-input" accept="image/*" hidden />
     </div>
   </section>
 
-  <!-- =====================================================================
-       CONTROLES MINIMAIS NO RODAPÉ (← | PONTOS | →)
-       ===================================================================== -->
-  <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-[60] px-5 pb-5 pt-2 flex items-center justify-between max-w-3xl mx-auto">
-    <button
-      id="btn-prev"
-      type="button"
-      aria-label="Etapa anterior"
-      class="w-10 h-10 rounded-full flex items-center justify-center text-champagne/80 border border-dourado/30 bg-ameixa/65 backdrop-blur-md hover:border-dourado hover:text-dourado transition-all duration-300 opacity-0 pointer-events-none"
-    >
-      ←
-    </button>
+  <div class="hint" id="hint">Toque na tela para avançar</div>
 
-    <div id="dots-container" class="flex items-center gap-2" aria-label="Progresso"></div>
-
-    <button
-      id="btn-next"
-      type="button"
-      aria-label="Próxima etapa"
-      class="w-10 h-10 rounded-full flex items-center justify-center bg-vinho/75 border border-dourado/50 text-dourado backdrop-blur-md hover:border-dourado hover:bg-vinho transition-all duration-300"
-    >
-      →
-    </button>
-  </nav>
+  <audio id="bg-music" src="musica.mp3" loop preload="auto"></audio>
 
   <script>
-    /* =====================================================================
-       1. ÁUDIO INSTRUMENTAL SUAVE (WEB AUDIO API — SEM URLS EXTERNAS)
-       ===================================================================== */
-    class AmbientSoundtrack {
-      constructor() {
-        this.ctx = null;
-        this.master = null;
-        this.playing = false;
-        this.timer = null;
-        this.step = 0;
-        this.chords = [
-          [174.61, 220.00, 261.63, 329.63], // Fmaj7
-          [146.83, 220.00, 261.63, 349.23], // Dm7
-          [164.81, 196.00, 246.94, 293.66], // Em7
-          [130.81, 196.00, 246.94, 329.63], // Cmaj7
-        ];
-      }
+    (() => {
+      const stages = Array.from(document.querySelectorAll(".stage"));
+      const dotsWrap = document.getElementById("dots");
+      const vignette = document.getElementById("vignette");
+      const hint = document.getElementById("hint");
+      const audioBtn = document.getElementById("audio-btn");
+      const audioEl = document.getElementById("bg-music");
 
-      init() {
-        if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AC();
-          this.master = this.ctx.createGain();
-          this.master.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-          this.master.connect(this.ctx.destination);
-        }
-      }
+      let current = 0;
+      let transitioning = false;
+      let soundEnabled = true;
+      let usingFallbackSynth = false;
+      let audioCtx = null;
+      let synthTimer = null;
 
-      playNote(freq, dur = 6.2, vol = 0.025) {
-        if (!this.ctx || !this.playing) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(vol, now + dur * 0.28);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(gain);
-        gain.connect(this.master);
-        osc.start(now);
-        osc.stop(now + dur + 0.1);
-      }
-
-      triggerChord() {
-        const chord = this.chords[this.step % this.chords.length];
-        this.step++;
-        chord.forEach((f, i) => {
-          setTimeout(() => this.playNote(f, 6.8, 0.024), i * 480);
-          setTimeout(() => this.playNote(f * 2, 4.6, 0.011), i * 700 + 260);
-        });
-      }
-
-      toggle() {
-        this.init();
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-
-        if (!this.playing) {
-          this.playing = true;
-          this.master.gain.cancelScheduledValues(this.ctx.currentTime);
-          this.master.gain.exponentialRampToValueAtTime(0.85, this.ctx.currentTime + 1.8);
-          this.triggerChord();
-          this.timer = setInterval(() => this.triggerChord(), 6200);
-        } else {
-          this.playing = false;
-          clearInterval(this.timer);
-          this.master.gain.cancelScheduledValues(this.ctx.currentTime);
-          this.master.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.9);
-        }
-        return this.playing;
-      }
-    }
-
-    const soundtrack = new AmbientSoundtrack();
-    const audioBtn = document.getElementById('audio-btn');
-    const iconOff = document.getElementById('icon-off');
-    const iconOn = document.getElementById('icon-on');
-
-    audioBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      try {
-        const isOn = soundtrack.toggle();
-        iconOff.classList.toggle('hidden', isOn);
-        iconOn.classList.toggle('hidden', !isOn);
-      } catch (err) {
-        // Silencioso caso o navegador bloqueie áudio
-      }
-    });
-
-    /* =====================================================================
-       2. SELETOR DE FOTO COM LOCALSTORAGE (NO GRANDE FINAL)
-       ===================================================================== */
-    const PHOTO_STORAGE_KEY = 'feliz_ano_novo_foto_casal';
-    const couplePhoto = document.getElementById('couple-photo');
-    const photoInput = document.getElementById('photo-input');
-    const photoFrame = document.getElementById('photo-frame');
-    const photoEditBtn = document.getElementById('photo-edit-btn');
-
-    try {
-      const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
-      if (savedPhoto) {
-        couplePhoto.src = savedPhoto;
-      }
-    } catch (err) {
-      // Ignora caso localStorage esteja restrito
-    }
-
-    function openPhotoPicker(e) {
-      e.stopPropagation();
-      photoInput.click();
-    }
-
-    photoFrame.addEventListener('click', openPhotoPicker);
-    photoEditBtn.addEventListener('click', openPhotoPicker);
-    photoInput.addEventListener('click', (e) => e.stopPropagation());
-
-    photoInput.addEventListener('change', (e) => {
-      e.stopPropagation();
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const dataUrl = ev.target.result;
-        couplePhoto.src = dataUrl;
-        try {
-          localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
-        } catch (err) {
-          // Caso a imagem exceda a cota do localStorage, mantém exibida na sessão
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-
-    /* =====================================================================
-       3. NAVEGAÇÃO EM 8 ETAPAS + VINHETA CINEMATOGRÁFICA
-       ===================================================================== */
-    const stages = Array.from(document.querySelectorAll('.stage'));
-    const totalStages = stages.length;
-    const vignette = document.getElementById('vignette-transition');
-    const btnPrev = document.getElementById('btn-prev');
-    const btnNext = document.getElementById('btn-next');
-    const btnRestart = document.getElementById('btn-restart');
-    const dotsContainer = document.getElementById('dots-container');
-    const stageCounter = document.getElementById('stage-counter');
-    const prologueEl = document.getElementById('prologue-words');
-
-    const prologueText = 'É tão bom entrar nesse novo ciclo tendo você por perto, meu bem.';
-    let prologueDone = false;
-
-    function revealPrologue() {
-      if (prologueDone || !prologueEl) return;
-      prologueDone = true;
-      prologueEl.innerHTML = '';
-      const words = prologueText.split(' ');
-      words.forEach((word, i) => {
-        const span = document.createElement('span');
-        span.textContent = word;
-        span.style.opacity = '0';
-        span.style.display = 'inline-block';
-        span.style.whiteSpace = 'nowrap';
-        if (i < words.length - 1) {
-          span.style.marginRight = '0.28em';
-        }
-        span.style.transform = 'translateY(10px)';
-        span.style.transition = `opacity 0.65s ease ${i * 80}ms, transform 0.65s ease ${i * 80}ms`;
-        prologueEl.appendChild(span);
-        if (i < words.length - 1) {
-          prologueEl.appendChild(document.createTextNode(' '));
-        }
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            span.style.opacity = '1';
-            span.style.transform = 'translateY(0)';
-          });
-        });
+      stages.forEach((_, idx) => {
+        const d = document.createElement("div");
+        d.className = "dot" + (idx === 0 ? " active" : "");
+        dotsWrap.appendChild(d);
       });
-    }
+      const dots = Array.from(document.querySelectorAll(".dot"));
 
-    let currentStage = 0;
-    let isTransitioning = false;
+      function updateDots() {
+        dots.forEach((d, i) => d.classList.toggle("active", i === current));
+        hint.textContent = current === stages.length - 1
+          ? "Toque para recomeçar"
+          : "Toque na tela para avançar";
+      }
 
-    const dots = stages.map((_, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', `Etapa ${idx + 1}`);
-      btn.className = 'h-1.5 rounded-full transition-all duration-500';
-      btn.addEventListener('click', (e) => {
+      function startSynthFallback() {
+        if (synthTimer) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        audioCtx = audioCtx || new AudioContext();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+        const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
+        let step = 0;
+
+        const playNote = () => {
+          if (!soundEnabled || usingFallbackSynth === false) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.035, now + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.7);
+          step++;
+        };
+
+        usingFallbackSynth = true;
+        playNote();
+        synthTimer = setInterval(playNote, 2400);
+      }
+
+      function stopSynthFallback() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+      }
+
+      function tryPlayMusic() {
+        if (!soundEnabled) return;
+        audioEl.volume = 0.45;
+        audioEl.play().then(() => {
+          stopSynthFallback();
+          usingFallbackSynth = false;
+        }).catch(() => {
+          startSynthFallback();
+        });
+      }
+
+      audioEl.addEventListener("error", () => {
+        if (soundEnabled) startSynthFallback();
+      });
+
+      audioBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        goToStage(idx);
-      });
-      dotsContainer.appendChild(btn);
-      return btn;
-    });
-
-    function syncUI() {
-      stageCounter.textContent = `0${currentStage + 1} / 0${totalStages}`;
-
-      dots.forEach((dot, i) => {
-        if (i === currentStage) {
-          dot.className = 'h-1.5 w-6 rounded-full bg-dourado transition-all duration-500 shadow-[0_0_8px_rgba(200,166,106,0.75)]';
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) {
+          audioBtn.textContent = "Som: ligado";
+          tryPlayMusic();
         } else {
-          dot.className = 'h-1.5 w-1.5 rounded-full bg-dourado/30 hover:bg-dourado/65 transition-all duration-500';
+          audioBtn.textContent = "Som: mudo";
+          audioEl.pause();
+          stopSynthFallback();
         }
       });
 
-      if (currentStage === 0) {
-        btnPrev.classList.add('opacity-0', 'pointer-events-none');
-      } else {
-        btnPrev.classList.remove('opacity-0', 'pointer-events-none');
-      }
+      function goTo(nextIndex) {
+        if (transitioning) return;
+        transitioning = true;
 
-      if (currentStage === totalStages - 1) {
-        btnNext.classList.add('opacity-0', 'pointer-events-none');
-      } else {
-        btnNext.classList.remove('opacity-0', 'pointer-events-none');
-      }
-
-      if (currentStage === 1) {
-        revealPrologue();
-      }
-    }
-
-    function goToStage(targetIndex) {
-      if (isTransitioning || targetIndex === currentStage || targetIndex < 0 || targetIndex >= totalStages) {
-        return;
-      }
-      isTransitioning = true;
-
-      // Fecha a vinheta (íris dourada + cortina dupla ameixa/vinho)
-      vignette.classList.remove('opening', 'flash');
-      vignette.classList.add('closing');
-
-      setTimeout(() => {
-        stages[currentStage].classList.remove('active');
-        currentStage = targetIndex;
-        stages[currentStage].classList.add('active');
-        syncUI();
-
-        // Flash sutil de película e abertura da vinheta
-        vignette.classList.add('flash');
-        vignette.classList.remove('closing');
-        vignette.classList.add('opening');
+        vignette.classList.add("active", "flash-on");
+        setTimeout(() => {
+          stages[current].classList.remove("active");
+          current = (nextIndex + stages.length) % stages.length;
+          stages[current].classList.add("active");
+          updateDots();
+        }, 300);
 
         setTimeout(() => {
-          vignette.classList.remove('flash');
-        }, 280);
+          vignette.classList.remove("active", "flash-on");
+          transitioning = false;
+        }, 680);
+      }
 
-        setTimeout(() => {
-          isTransitioning = false;
-        }, 720);
-      }, 590);
-    }
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("button, input, .photo-frame")) return;
+        tryPlayMusic();
+        goTo(current + 1);
+      });
 
-    // Avançar tocando em qualquer área livre da etapa
-    stages.forEach((stage, idx) => {
-      stage.addEventListener('click', (e) => {
-        if (
-          e.target.closest('button') ||
-          e.target.closest('#photo-frame') ||
-          e.target.closest('#photo-input')
-        ) {
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          tryPlayMusic();
+          goTo(current + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          tryPlayMusic();
+          goTo(current - 1);
+        }
+      });
+
+      // Foto no Grande Final: localStorage -> foto.jpg -> foto.jpeg
+      const STORAGE_KEY = "ano_novo_foto_data";
+      const finalPhoto = document.getElementById("final-photo");
+      const photoPlaceholder = document.getElementById("photo-placeholder");
+      const photoInput = document.getElementById("photo-input");
+      const pickPhotoBtn = document.getElementById("pick-photo-btn");
+      const clearPhotoBtn = document.getElementById("clear-photo-btn");
+      const photoFrame = document.getElementById("photo-frame");
+
+      function showPhoto(src) {
+        finalPhoto.src = src;
+        finalPhoto.style.display = "block";
+        photoPlaceholder.style.display = "none";
+      }
+
+      function loadDefaultPhoto() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          showPhoto(saved);
           return;
         }
-        if (idx < totalStages - 1) {
-          goToStage(idx + 1);
-        }
+        const testImg = new Image();
+        testImg.onload = () => showPhoto("foto.jpg");
+        testImg.onerror = () => {
+          const testJpeg = new Image();
+          testJpeg.onload = () => showPhoto("foto.jpeg");
+          testJpeg.onerror = () => {
+            finalPhoto.style.display = "none";
+            photoPlaceholder.style.display = "block";
+          };
+          testJpeg.src = "foto.jpeg";
+        };
+        testImg.src = "foto.jpg";
+      }
+
+      function openPicker(e) {
+        e.stopPropagation();
+        tryPlayMusic();
+        photoInput.click();
+      }
+
+      photoFrame.addEventListener("click", openPicker);
+      pickPhotoBtn.addEventListener("click", openPicker);
+
+      photoInput.addEventListener("change", () => {
+        const file = photoInput.files && photoInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          try {
+            localStorage.setItem(STORAGE_KEY, dataUrl);
+          } catch (_) {}
+          showPhoto(dataUrl);
+        };
+        reader.readAsDataURL(file);
       });
-    });
 
-    btnNext.addEventListener('click', (e) => {
-      e.stopPropagation();
-      goToStage(currentStage + 1);
-    });
+      clearPhotoBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        localStorage.removeItem(STORAGE_KEY);
+        finalPhoto.src = "";
+        finalPhoto.style.display = "none";
+        photoPlaceholder.style.display = "block";
+      });
 
-    btnPrev.addEventListener('click', (e) => {
-      e.stopPropagation();
-      goToStage(currentStage - 1);
-    });
+      loadDefaultPhoto();
 
-    btnRestart.addEventListener('click', (e) => {
-      e.stopPropagation();
-      prologueDone = false;
-      goToStage(0);
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        if (currentStage < totalStages - 1) goToStage(currentStage + 1);
-      } else if (e.key === 'ArrowLeft') {
-        if (currentStage > 0) goToStage(currentStage - 1);
-      }
-    });
-
-    /* =====================================================================
-       4. CANVAS: PARTÍCULAS DOURADAS & LUZ AMBIENTE
-       ===================================================================== */
-    function initBgCanvas() {
-      const canvas = document.getElementById('bg-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let stars = [];
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const count = Math.min(120, Math.floor((canvas.width * canvas.height) / 9000));
-        stars = Array.from({ length: count }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 1.45 + 0.25,
-          vy: -(Math.random() * 0.14 + 0.03),
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.012 + 0.004,
-          gold: Math.random() > 0.38,
-        }));
-      }
-
-      function render() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (const s of stars) {
-          s.phase += s.speed;
-          s.y += s.vy;
-          if (s.y < -6) {
-            s.y = canvas.height + 6;
-            s.x = Math.random() * canvas.width;
-          }
-          const alpha = 0.18 + Math.abs(Math.sin(s.phase)) * 0.62;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = s.gold
-            ? `rgba(200, 166, 106, ${alpha})`
-            : `rgba(248, 243, 236, ${alpha * 0.8})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(render);
-      }
-
-      resize();
-      window.addEventListener('resize', resize);
-      render();
-    }
-
-    /* =====================================================================
-       5. CANVAS: LAÇO INFINITO DOURADO (ETAPA 4 — TEMPO & DISTÂNCIA)
-       ===================================================================== */
-    function initInfinityCanvas() {
-      const canvas = document.getElementById('infinity-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+      // Canvas de infinito dourado
+      const canvas = document.getElementById("infinity-canvas");
+      const ctx = canvas.getContext("2d");
       let t = 0;
 
       function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+      window.addEventListener("resize", resize);
+      resize();
 
-      function getLemniscate(angle, cx, cy, scale) {
-        const sin = Math.sin(angle);
-        const cos = Math.cos(angle);
-        const denom = 1 + sin * sin;
-        return {
-          x: cx + (scale * cos) / denom,
-          y: cy + (scale * sin * cos) / denom,
-        };
-      }
-
-      function draw() {
-        t += 0.013;
-        const w = canvas.width;
-        const h = canvas.height;
+      function drawInfinity() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
         ctx.clearRect(0, 0, w, h);
 
         const cx = w / 2;
-        const cy = h * 0.52;
-        const scale = Math.min(w * 0.34, 175);
+        const cy = h / 2;
+        const scale = Math.min(w, h) * 0.24;
 
         ctx.beginPath();
-        for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.04) {
-          const p = getLemniscate(a, cx, cy, scale);
-          if (a === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
+        for (let i = 0; i <= 240; i++) {
+          const a = (i / 240) * Math.PI * 2;
+          const denom = 1 + Math.sin(a) * Math.sin(a);
+          const x = cx + (scale * Math.cos(a)) / denom;
+          const y = cy + (scale * Math.sin(a) * Math.cos(a)) / denom;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = 'rgba(200, 166, 106, 0.28)';
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(200, 166, 106, 0.35)";
         ctx.lineWidth = 1.4;
         ctx.stroke();
 
-        ctx.beginPath();
-        for (let i = 0; i < 48; i++) {
-          const p = getLemniscate(t - i * 0.045, cx, cy, scale);
-          if (i === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        }
-        ctx.strokeStyle = 'rgba(200, 166, 106, 0.9)';
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = 'round';
-        ctx.stroke();
+        const a = t;
+        const denom = 1 + Math.sin(a) * Math.sin(a);
+        const px = cx + (scale * Math.cos(a)) / denom;
+        const py = cy + (scale * Math.sin(a) * Math.cos(a)) / denom;
 
-        const head = getLemniscate(t, cx, cy, scale);
-        const glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 20);
-        glow.addColorStop(0, 'rgba(248, 243, 236, 0.95)');
-        glow.addColorStop(0.38, 'rgba(200, 166, 106, 0.65)');
-        glow.addColorStop(1, 'rgba(200, 166, 106, 0)');
         ctx.beginPath();
-        ctx.arc(head.x, head.y, 20, 0, Math.PI * 2);
-        ctx.fillStyle = glow;
+        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#C8A66A";
         ctx.fill();
 
-        requestAnimationFrame(draw);
+        t += 0.012;
+        requestAnimationFrame(drawInfinity);
       }
-
-      resize();
-      window.addEventListener('resize', resize);
-      draw();
-    }
-
-    window.addEventListener('load', () => {
-      syncUI();
-      initBgCanvas();
-      initInfinityCanvas();
-    });
+      drawInfinity();
+    })();
   </script>
 </body>
 </html>
